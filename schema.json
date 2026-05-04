@@ -1,0 +1,162 @@
+{
+  "tables": {
+    "customers": {
+      "columns": {
+        "customer_id": {
+          "type": "NUMBER(10)",
+          "nullable": false,
+          "pk": true,
+          "fk": null
+        },
+        "first_name": {
+          "type": "VARCHAR2(50)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "last_name": {
+          "type": "VARCHAR2(50)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "email": {
+          "type": "VARCHAR2(120)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "phone": {
+          "type": "VARCHAR2(20)",
+          "nullable": true,
+          "pk": false,
+          "fk": null
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        }
+      }
+    },
+    "products": {
+      "columns": {
+        "product_id": {
+          "type": "NUMBER(10)",
+          "nullable": false,
+          "pk": true,
+          "fk": null
+        },
+        "sku": {
+          "type": "VARCHAR2(40)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "name": {
+          "type": "VARCHAR2(150)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "description": {
+          "type": "CLOB",
+          "nullable": true,
+          "pk": false,
+          "fk": null
+        },
+        "price": {
+          "type": "NUMBER(12,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "stock_qty": {
+          "type": "NUMBER(10)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        }
+      }
+    },
+    "transactions": {
+      "columns": {
+        "transaction_id": {
+          "type": "NUMBER(12)",
+          "nullable": false,
+          "pk": true,
+          "fk": null
+        },
+        "customer_id": {
+          "type": "NUMBER(10)",
+          "nullable": false,
+          "pk": false,
+          "fk": {
+            "table": "customers",
+            "column": "customer_id"
+          }
+        },
+        "product_id": {
+          "type": "NUMBER(10)",
+          "nullable": false,
+          "pk": false,
+          "fk": {
+            "table": "products",
+            "column": "product_id"
+          }
+        },
+        "quantity": {
+          "type": "NUMBER(8)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "unit_price": {
+          "type": "NUMBER(12,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "total_amount": {
+          "type": "NUMBER(14,2)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "status": {
+          "type": "VARCHAR2(20)",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        },
+        "transaction_date": {
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "pk": false,
+          "fk": null
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "transactions",
+      "from_column": "customer_id",
+      "to_table": "customers",
+      "to_column": "customer_id"
+    },
+    {
+      "from_table": "transactions",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "product_id"
+    }
+  ]
+}

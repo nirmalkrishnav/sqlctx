@@ -1,0 +1,4 @@
+dialect: oracle
+ddl_path: ./ddl
+output_path: ./schema.json
+log_level: INFO
